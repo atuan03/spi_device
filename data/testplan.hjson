@@ -1,0 +1,151 @@
+{
+  name: "spi_slave"
+
+  testpoints: [
+
+    {
+      name: "ctrl_reg_access"
+      desc: '''
+      Verify CTRL register can be read and written correctly.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_ctrl_reg_access"
+      ]
+    }
+
+    {
+      name: "status_reg"
+      desc: '''
+      Verify STATUS register reflects FIFO status and busy state.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_status"
+      ]
+    }
+
+    {
+      name: "tx_fifo"
+      desc: '''
+      Verify writes to TX_DATA push data into TX FIFO.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_tx_fifo"
+      ]
+    }
+
+    {
+      name: "rx_fifo"
+      desc: '''
+      Verify reads from RX_DATA pop data from RX FIFO.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_rx_fifo"
+      ]
+    }
+
+    {
+      name: "fifo_clear"
+      desc: '''
+      Verify TX_CLEAR and RX_CLEAR correctly clear FIFOs.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_fifo_clear"
+      ]
+    }
+
+    {
+      name: "spi_modes"
+      desc: '''
+      Verify SPI Mode 0/1/2/3 operation.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_mode_test"
+      ]
+    }
+
+    {
+      name: "frame_format"
+      desc: '''
+      Verify MSB_FIRST and FRAME_16BIT configuration.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_frame"
+      ]
+    }
+
+    {
+      name: "loopback"
+      desc: '''
+      Verify loopback mode.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_loopback"
+      ]
+    }
+
+    {
+      name: "interrupts"
+      desc: '''
+      Verify interrupt generation and interrupt enable logic.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_interrupt"
+      ]
+    }
+
+    {
+      name: "rx_overflow"
+      desc: '''
+      Verify RX overflow interrupt generation.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_rx_overflow"
+      ]
+    }
+
+    {
+      name: "cs_rise"
+      desc: '''
+      Verify CS rising edge interrupt.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_cs_rise"
+      ]
+    }
+
+    {
+      name: "busy_flag"
+      desc: '''
+      Verify BUSY flag behavior during SPI transfer.
+      '''
+      stage: "V1"
+      tests: [
+        "spi_slave_busy"
+      ]
+    }
+
+    {
+      name: "random_transfer"
+      desc: '''
+      Random SPI transactions with randomized frame size,
+      SPI mode and FIFO depth.
+      '''
+      stage: "V2"
+      tests: [
+        "spi_slave_random"
+      ]
+    }
+
+  ]
+}

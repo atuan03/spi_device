@@ -1,0 +1,288 @@
+{
+  name: "spi_slave"
+  version: "1.0.0"
+  human_name: "SPI Slave"
+  one_line_desc: "Simple SPI Slave Controller"
+  one_paragraph_desc: '''
+  SPI slave controller supporting configurable SPI mode,
+  TX/RX FIFOs and interrupt generation.
+  '''
+
+  cip_id: 0
+
+  clocking: [
+    { clock: "clk_i", reset: "rst_ni", primary: true }
+  ]
+
+  bus_interfaces: [
+    { protocol: "tlul", direction: "device" }
+  ]
+
+  regwidth: "32"
+
+  registers: [
+
+    {
+      name: "CTRL"
+      desc: "SPI control register"
+
+      swaccess: "rw"
+      hwaccess: "hrw"
+
+      fields: [
+        {
+          bits: "0"
+          name: "ENABLE"
+          desc: "Enable SPI slave"
+          resval: "0"
+        }
+        {
+          bits: "2:1"
+          name: "MODE"
+          desc: "SPI mode"
+          resval: "0"
+        }
+        {
+          bits: "3"
+          name: "MSB_FIRST"
+          desc: "MSB first"
+          resval: "1"
+        }
+        {
+          bits: "4"
+          name: "FRAME_16BIT"
+          desc: "16-bit frame enable"
+          resval: "0"
+        }
+        {
+          bits: "5"
+          name: "LOOPBACK"
+          desc: "Loopback mode"
+          resval: "0"
+        }
+	{
+	  bits: "6"
+	  name: "TPM_MODE"
+	  desc: "Enable TPM-lite transaction mode"
+	  resval: "0"
+	}	
+      ]
+    }
+
+    {
+      name: "STATUS"
+      desc: "SPI status register"
+
+      swaccess: "ro"
+      hwaccess: "hrw"
+
+      fields: [
+        {
+          bits: "0"
+          name: "TX_EMPTY"
+          desc: "TX FIFO empty"
+        }
+        {
+          bits: "1"
+          name: "TX_FULL"
+          desc: "TX FIFO full"
+        }
+        {
+          bits: "2"
+          name: "RX_EMPTY"
+          desc: "RX FIFO empty"
+        }
+        {
+          bits: "3"
+          name: "RX_FULL"
+          desc: "RX FIFO full"
+        }
+        {
+          bits: "6:4"
+          name: "TX_LEVEL"
+          desc: "TX FIFO level"
+        }
+        {
+          bits: "10:8"
+          name: "RX_LEVEL"
+          desc: "RX FIFO level"
+        }
+        {
+          bits: "11"
+          name: "BUSY"
+          desc: "SPI busy"
+        }
+        {
+          bits: "12"
+          name: "CS_ACTIVE"
+          desc: "Chip select active"
+        }
+      ]
+    }
+
+    {
+      name: "TX_DATA"
+      desc: "Transmit data register"
+
+      swaccess: "wo"
+      hwaccess: "hro"
+      hwqe: true
+      fields: [
+        {
+          bits: "7:0"
+          name: "DATA"
+          desc: "Write pushes byte into TX FIFO"
+        }
+      ]
+    }
+
+    {
+      name: "RX_DATA"
+      desc: "Receive data register"
+
+      swaccess: "ro"
+      hwaccess: "hrw"
+      fields: [
+        {
+          bits: "7:0"
+          name: "DATA"
+          desc: "Read pops byte from RX FIFO"
+        }
+      ]
+    }
+
+    {
+      name: "FIFO_CTRL"
+      desc: "FIFO control"
+
+      swaccess: "wo"
+      hwaccess: "hrw"
+      hwqe: true
+
+      fields: [
+        {
+          bits: "0"
+          name: "TX_CLEAR"
+          desc: "Clear TX FIFO"
+        }
+        {
+          bits: "1"
+          name: "RX_CLEAR"
+          desc: "Clear RX FIFO"
+        }
+      ]
+    }
+
+    {
+      name: "INTR_STATE"
+      desc: "Interrupt state"
+
+      swaccess: "rw1c"
+      hwaccess: "hrw"
+
+      fields: [
+        {
+          bits: "0"
+          name: "TX_EMPTY"
+          desc: "TX empty interrupt"
+        }
+        {
+          bits: "1"
+          name: "RX_NOT_EMPTY"
+          desc: "RX not empty interrupt"
+        }
+        {
+          bits: "2"
+          name: "RX_OVERFLOW"
+          desc: "RX overflow interrupt"
+        }
+        {
+          bits: "3"
+          name: "CS_RISE"
+          desc: "Chip select rising edge"
+        }
+	{
+ 	 bits: "4"
+ 	 name: "HEADER_RX"
+ 	 desc: "Header received interrupt"
+ 	 resval: "0"
+	}
+      ]
+    }
+
+    {
+      name: "INTR_ENABLE"
+      desc: "Interrupt enable"
+
+      swaccess: "rw"
+      hwaccess: "hrw"
+
+      fields: [
+        {
+          bits: "0"
+          name: "TX_EMPTY"
+	  desc: "Enable TX empty interrupt"
+        }
+        {
+          bits: "1"
+          name: "RX_NOT_EMPTY"
+          desc: "Enable RX not empty interrupt"
+	}
+        {
+          bits: "2"
+          name: "RX_OVERFLOW"
+          desc: "Enable RX overflow interrupt"
+	}
+        {
+          bits: "3"
+          name: "CS_RISE"
+          desc: "Enable chip select rising edge interrupt"
+	}
+	{
+	  bits: "4"
+	  name: "HEADER_RX"
+	  desc: "Enable header received interrupt"
+	  resval: "0"
+	}
+      ]
+    }
+
+    {
+      name: "INTR_TEST"
+      desc: "Interrupt test"
+
+      swaccess: "wo"
+      hwaccess: "hro"
+      hwext: "true"
+      hwqe: "true"
+      fields: [
+        {
+          bits: "0"
+          name: "TX_EMPTY"
+        desc: "Force TX empty interrupt"
+	}
+        {
+          bits: "1"
+          name: "RX_NOT_EMPTY"
+          desc: "Force RX not empty interrupt"
+	}
+        {
+          bits: "2"
+          name: "RX_OVERFLOW"
+          desc: "Force RX overflow interrupt"
+	}
+        {
+          bits: "3"
+          name: "CS_RISE"
+          desc: "Force chip select rising edge interrupt"
+	}
+        {
+	  bits: "4"
+	  name: "HEADER_RX"
+	  desc: "Force header received interrupt"
+	}
+	]
+    }
+
+  ]
+}

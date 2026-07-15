@@ -1,0 +1,12 @@
+# Bỏ qua các tệp tin mô phỏng của Icarus Verilog
+*.vcd
+*.vvp
+sim/
+
+# Bỏ qua các tệp tin tạm và log của hệ thống
+*.log
+.DS_Store
+
+# Bỏ qua thư mục môi trường ảo (nếu có bên trong thư mục này)
+*venv/
+.venv/

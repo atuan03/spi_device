@@ -1,0 +1,113 @@
+{
+  name: "spi_slave",
+  version: "1.0.0",
+  cip_id: "0",
+  clocking: [
+    { clock: "clk_i", reset: "rst_ni", primary: true }
+  ],
+  bus_interfaces: [
+    { protocol: "tlul", direction: "device" }
+  ],
+  regwidth: "32",
+  registers: [
+    {
+      name: "CTRL",
+      desc: "SPI Slave Control Register",
+      swaccess: "rw",
+      hwaccess: "hro",
+      fields: [
+        { bits: "0",     name: "ENABLE",      desc: "Enable SPI module operation" }
+        { bits: "2:1",   name: "MODE",        desc: "SPI CPOL/CPHA mode configuration" }
+        { bits: "3",     name: "MSB_FIRST",   desc: "1 = Shift MSB first" }
+        { bits: "4",     name: "FRAME_16BIT", desc: "1 = 16-bit transfer frame" }
+        { bits: "5",     name: "LOOPBACK",    desc: "Internal loopback mode enable" }
+      ]
+    },
+    {
+      name: "STATUS",
+      desc: "Hardware Status Register",
+      swaccess: "ro",
+      hwaccess: "hwo",
+      fields: [
+        { bits: "0",     name: "TX_EMPTY",  desc: "TX FIFO is empty", resval: "1" }
+        { bits: "1",     name: "TX_FULL",   desc: "TX FIFO is full" }
+        { bits: "2",     name: "RX_EMPTY",  desc: "RX FIFO is empty", resval: "1" }
+        { bits: "3",     name: "RX_FULL",   desc: "RX FIFO is full" }
+        { bits: "6:4",   name: "TX_LEVEL",  desc: "Current number of bytes in TX FIFO" }
+        { bits: "10:8",  name: "RX_LEVEL",  desc: "Current number of bytes in RX FIFO" }
+        { bits: "11",    name: "BUSY",      desc: "SPI transaction in progress" }
+        { bits: "12",    name: "CS_ACTIVE", desc: "Chip Select is currently active (low)" }
+      ]
+    },
+    {
+      name: "TX_DATA",
+      desc: "Write to push a byte into the TX FIFO",
+      swaccess: "wo",
+      hwaccess: "hro",
+      hwext: "true",
+      hwqe: "true",
+      fields: [
+        { bits: "7:0", name: "DATA", desc: "Transmit data byte" }
+      ]
+    },
+    {
+      name: "RX_DATA",
+      desc: "Read to pop a byte from the RX FIFO",
+      swaccess: "ro",
+      hwaccess: "hwo",
+      hwext: "true",
+      hwre: "true",
+      fields: [
+        { bits: "7:0", name: "DATA", desc: "Received data byte" }
+      ]
+    },
+    {
+      name: "FIFO_CTRL",
+      desc: "FIFO Control Register",
+      swaccess: "wo",
+      hwaccess: "hro",
+      hwqe: "true",
+      fields: [
+        { bits: "0", name: "TX_CLEAR", desc: "Write 1 to clear the TX FIFO" }
+        { bits: "1", name: "RX_CLEAR", desc: "Write 1 to clear the RX FIFO" }
+      ]
+    },
+    {
+      name: "INTR_STATE",
+      desc: "Interrupt State Register",
+      swaccess: "rw1c",
+      hwaccess: "hrw",
+      fields: [
+        { bits: "0", name: "TX_EMPTY",     desc: "Raised when TX FIFO becomes empty" }
+        { bits: "1", name: "RX_NOT_EMPTY", desc: "Raised when RX FIFO has data" }
+        { bits: "2", name: "RX_OVERFLOW",  desc: "Raised on RX FIFO or Buffer overflow" }
+        { bits: "3", name: "CS_RISE",      desc: "Raised when Chip Select de-asserts (transaction ends)" }
+      ]
+    },
+    {
+      name: "INTR_ENABLE",
+      desc: "Interrupt Enable Register",
+      swaccess: "rw",
+      hwaccess: "hro",
+      fields: [
+        { bits: "0", name: "TX_EMPTY",     desc: "Enable TX_EMPTY interrupt" }
+        { bits: "1", name: "RX_NOT_EMPTY", desc: "Enable RX_NOT_EMPTY interrupt" }
+        { bits: "2", name: "RX_OVERFLOW",  desc: "Enable RX_OVERFLOW interrupt" }
+        { bits: "3", name: "CS_RISE",      desc: "Enable CS_RISE interrupt" }
+      ]
+    },
+    {
+      name: "INTR_TEST",
+      desc: "Interrupt Test Register (Force interrupts via software)",
+      swaccess: "wo",
+      hwaccess: "hro",
+      hwqe: "true",
+      fields: [
+        { bits: "0", name: "TX_EMPTY",     desc: "Force TX_EMPTY interrupt" }
+        { bits: "1", name: "RX_NOT_EMPTY", desc: "Force RX_NOT_EMPTY interrupt" }
+        { bits: "2", name: "RX_OVERFLOW",  desc: "Force RX_OVERFLOW interrupt" }
+        { bits: "3", name: "CS_RISE",      desc: "Force CS_RISE interrupt" }
+      ]
+    }
+  ]
+}

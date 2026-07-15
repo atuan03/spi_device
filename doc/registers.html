@@ -1,0 +1,168 @@
+<table class="regdef" id="RegSummary_{comp}">
+ <tr>
+  <th class="regdef" colspan=4> Summary </th>
+ </tr>
+ <tr>
+  <th class="regdef">Name</th>  <th class="regdef">Offset</th>  <th class="regdef">Length</th>  <th class="regdef">Description</th> </tr>
+ <tr>
+  <td class="regfn">spi_slave.<a href="#ctrl">CTRL</a></td>  <td class="regfn">0x0</td>  <td class="regfn">4</td>  <td class="regfn"><p>SPI control register</p></td> </tr>
+ <tr>
+  <td class="regfn">spi_slave.<a href="#status">STATUS</a></td>  <td class="regfn">0x4</td>  <td class="regfn">4</td>  <td class="regfn"><p>SPI status register</p></td> </tr>
+ <tr>
+  <td class="regfn">spi_slave.<a href="#tx_data">TX_DATA</a></td>  <td class="regfn">0x8</td>  <td class="regfn">4</td>  <td class="regfn"><p>Transmit data register</p></td> </tr>
+ <tr>
+  <td class="regfn">spi_slave.<a href="#rx_data">RX_DATA</a></td>  <td class="regfn">0xc</td>  <td class="regfn">4</td>  <td class="regfn"><p>Receive data register</p></td> </tr>
+ <tr>
+  <td class="regfn">spi_slave.<a href="#fifo_ctrl">FIFO_CTRL</a></td>  <td class="regfn">0x10</td>  <td class="regfn">4</td>  <td class="regfn"><p>FIFO control</p></td> </tr>
+ <tr>
+  <td class="regfn">spi_slave.<a href="#intr_state">INTR_STATE</a></td>  <td class="regfn">0x14</td>  <td class="regfn">4</td>  <td class="regfn"><p>Interrupt state</p></td> </tr>
+ <tr>
+  <td class="regfn">spi_slave.<a href="#intr_enable">INTR_ENABLE</a></td>  <td class="regfn">0x18</td>  <td class="regfn">4</td>  <td class="regfn"><p>Interrupt enable</p></td> </tr>
+ <tr>
+  <td class="regfn">spi_slave.<a href="#intr_test">INTR_TEST</a></td>  <td class="regfn">0x1c</td>  <td class="regfn">4</td>  <td class="regfn"><p>Interrupt test</p></td> </tr>
+</table><table class="regdef" id="ctrl">
+ <tr>
+  <th class="regdef" colspan=5 >
+   <div>spi_slave.<a href="#ctrl">CTRL</a> @ 0x0</div>
+   <div><p>SPI control register</p></div>
+   <div>Reset default = 0x8, mask 0x7f</div>
+  </th>
+ </tr>
+<tr><td colspan=5><table class="regpic"><tr><td class="bitnum">31</td><td class="bitnum">30</td><td class="bitnum">29</td><td class="bitnum">28</td><td class="bitnum">27</td><td class="bitnum">26</td><td class="bitnum">25</td><td class="bitnum">24</td><td class="bitnum">23</td><td class="bitnum">22</td><td class="bitnum">21</td><td class="bitnum">20</td><td class="bitnum">19</td><td class="bitnum">18</td><td class="bitnum">17</td><td class="bitnum">16</td></tr><tr><td class="unused" colspan=16>&nbsp;</td>
+</tr>
+<tr><td class="bitnum">15</td><td class="bitnum">14</td><td class="bitnum">13</td><td class="bitnum">12</td><td class="bitnum">11</td><td class="bitnum">10</td><td class="bitnum">9</td><td class="bitnum">8</td><td class="bitnum">7</td><td class="bitnum">6</td><td class="bitnum">5</td><td class="bitnum">4</td><td class="bitnum">3</td><td class="bitnum">2</td><td class="bitnum">1</td><td class="bitnum">0</td></tr><tr><td class="unused" colspan=9>&nbsp;</td>
+<td class="fname" colspan=1 style="font-size:37.5%">TPM_MODE</td>
+<td class="fname" colspan=1 style="font-size:37.5%">LOOPBACK</td>
+<td class="fname" colspan=1 style="font-size:27.272727272727273%">FRAME_16BIT</td>
+<td class="fname" colspan=1 style="font-size:33.333333333333336%">MSB_FIRST</td>
+<td class="fname" colspan=2>MODE</td>
+<td class="fname" colspan=1 style="font-size:50.0%">ENABLE</td>
+</tr></table></td></tr>
+<tr><th width=5%>Bits</th><th width=5%>Type</th><th width=5%>Reset</th><th>Name</th><th>Description</th></tr><tr><td class="regbits">0</td><td class="regperm">rw</td><td class="regrv">0x0</td><td class="regfn">ENABLE</td><td class="regde"><p><p>Enable SPI slave</p></p></td><tr><td class="regbits">2:1</td><td class="regperm">rw</td><td class="regrv">0x0</td><td class="regfn">MODE</td><td class="regde"><p><p>SPI mode</p></p></td><tr><td class="regbits">3</td><td class="regperm">rw</td><td class="regrv">0x1</td><td class="regfn">MSB_FIRST</td><td class="regde"><p><p>MSB first</p></p></td><tr><td class="regbits">4</td><td class="regperm">rw</td><td class="regrv">0x0</td><td class="regfn">FRAME_16BIT</td><td class="regde"><p><p>16-bit frame enable</p></p></td><tr><td class="regbits">5</td><td class="regperm">rw</td><td class="regrv">0x0</td><td class="regfn">LOOPBACK</td><td class="regde"><p><p>Loopback mode</p></p></td><tr><td class="regbits">6</td><td class="regperm">rw</td><td class="regrv">0x0</td><td class="regfn">TPM_MODE</td><td class="regde"><p><p>Enable TPM-lite transaction mode</p></p></td></table>
+<br>
+<table class="regdef" id="status">
+ <tr>
+  <th class="regdef" colspan=5 >
+   <div>spi_slave.<a href="#status">STATUS</a> @ 0x4</div>
+   <div><p>SPI status register</p></div>
+   <div>Reset default = 0x0, mask 0x1f7f</div>
+  </th>
+ </tr>
+<tr><td colspan=5><table class="regpic"><tr><td class="bitnum">31</td><td class="bitnum">30</td><td class="bitnum">29</td><td class="bitnum">28</td><td class="bitnum">27</td><td class="bitnum">26</td><td class="bitnum">25</td><td class="bitnum">24</td><td class="bitnum">23</td><td class="bitnum">22</td><td class="bitnum">21</td><td class="bitnum">20</td><td class="bitnum">19</td><td class="bitnum">18</td><td class="bitnum">17</td><td class="bitnum">16</td></tr><tr><td class="unused" colspan=16>&nbsp;</td>
+</tr>
+<tr><td class="bitnum">15</td><td class="bitnum">14</td><td class="bitnum">13</td><td class="bitnum">12</td><td class="bitnum">11</td><td class="bitnum">10</td><td class="bitnum">9</td><td class="bitnum">8</td><td class="bitnum">7</td><td class="bitnum">6</td><td class="bitnum">5</td><td class="bitnum">4</td><td class="bitnum">3</td><td class="bitnum">2</td><td class="bitnum">1</td><td class="bitnum">0</td></tr><tr><td class="unused" colspan=3>&nbsp;</td>
+<td class="fname" colspan=1 style="font-size:33.333333333333336%">CS_ACTIVE</td>
+<td class="fname" colspan=1 style="font-size:75.0%">BUSY</td>
+<td class="fname" colspan=3>RX_LEVEL</td>
+<td class="unused" colspan=1>&nbsp;</td>
+<td class="fname" colspan=3>TX_LEVEL</td>
+<td class="fname" colspan=1 style="font-size:42.857142857142854%">RX_FULL</td>
+<td class="fname" colspan=1 style="font-size:37.5%">RX_EMPTY</td>
+<td class="fname" colspan=1 style="font-size:42.857142857142854%">TX_FULL</td>
+<td class="fname" colspan=1 style="font-size:37.5%">TX_EMPTY</td>
+</tr></table></td></tr>
+<tr><th width=5%>Bits</th><th width=5%>Type</th><th width=5%>Reset</th><th>Name</th><th>Description</th></tr><tr><td class="regbits">0</td><td class="regperm">ro</td><td class="regrv">0x0</td><td class="regfn">TX_EMPTY</td><td class="regde"><p><p>TX FIFO empty</p></p></td><tr><td class="regbits">1</td><td class="regperm">ro</td><td class="regrv">0x0</td><td class="regfn">TX_FULL</td><td class="regde"><p><p>TX FIFO full</p></p></td><tr><td class="regbits">2</td><td class="regperm">ro</td><td class="regrv">0x0</td><td class="regfn">RX_EMPTY</td><td class="regde"><p><p>RX FIFO empty</p></p></td><tr><td class="regbits">3</td><td class="regperm">ro</td><td class="regrv">0x0</td><td class="regfn">RX_FULL</td><td class="regde"><p><p>RX FIFO full</p></p></td><tr><td class="regbits">6:4</td><td class="regperm">ro</td><td class="regrv">0x0</td><td class="regfn">TX_LEVEL</td><td class="regde"><p><p>TX FIFO level</p></p></td><tr><td class="regbits">7</td><td></td><td></td><td></td><td>Reserved</td></tr><tr><td class="regbits">10:8</td><td class="regperm">ro</td><td class="regrv">0x0</td><td class="regfn">RX_LEVEL</td><td class="regde"><p><p>RX FIFO level</p></p></td><tr><td class="regbits">11</td><td class="regperm">ro</td><td class="regrv">0x0</td><td class="regfn">BUSY</td><td class="regde"><p><p>SPI busy</p></p></td><tr><td class="regbits">12</td><td class="regperm">ro</td><td class="regrv">0x0</td><td class="regfn">CS_ACTIVE</td><td class="regde"><p><p>Chip select active</p></p></td></table>
+<br>
+<table class="regdef" id="tx_data">
+ <tr>
+  <th class="regdef" colspan=5 >
+   <div>spi_slave.<a href="#tx_data">TX_DATA</a> @ 0x8</div>
+   <div><p>Transmit data register</p></div>
+   <div>Reset default = 0x0, mask 0xff</div>
+  </th>
+ </tr>
+<tr><td colspan=5><table class="regpic"><tr><td class="bitnum">31</td><td class="bitnum">30</td><td class="bitnum">29</td><td class="bitnum">28</td><td class="bitnum">27</td><td class="bitnum">26</td><td class="bitnum">25</td><td class="bitnum">24</td><td class="bitnum">23</td><td class="bitnum">22</td><td class="bitnum">21</td><td class="bitnum">20</td><td class="bitnum">19</td><td class="bitnum">18</td><td class="bitnum">17</td><td class="bitnum">16</td></tr><tr><td class="unused" colspan=16>&nbsp;</td>
+</tr>
+<tr><td class="bitnum">15</td><td class="bitnum">14</td><td class="bitnum">13</td><td class="bitnum">12</td><td class="bitnum">11</td><td class="bitnum">10</td><td class="bitnum">9</td><td class="bitnum">8</td><td class="bitnum">7</td><td class="bitnum">6</td><td class="bitnum">5</td><td class="bitnum">4</td><td class="bitnum">3</td><td class="bitnum">2</td><td class="bitnum">1</td><td class="bitnum">0</td></tr><tr><td class="unused" colspan=8>&nbsp;</td>
+<td class="fname" colspan=8>DATA</td>
+</tr></table></td></tr>
+<tr><th width=5%>Bits</th><th width=5%>Type</th><th width=5%>Reset</th><th>Name</th><th>Description</th></tr><tr><td class="regbits">7:0</td><td class="regperm">wo</td><td class="regrv">0x0</td><td class="regfn">DATA</td><td class="regde"><p><p>Write pushes byte into TX FIFO</p></p></td></table>
+<br>
+<table class="regdef" id="rx_data">
+ <tr>
+  <th class="regdef" colspan=5 >
+   <div>spi_slave.<a href="#rx_data">RX_DATA</a> @ 0xc</div>
+   <div><p>Receive data register</p></div>
+   <div>Reset default = 0x0, mask 0xff</div>
+  </th>
+ </tr>
+<tr><td colspan=5><table class="regpic"><tr><td class="bitnum">31</td><td class="bitnum">30</td><td class="bitnum">29</td><td class="bitnum">28</td><td class="bitnum">27</td><td class="bitnum">26</td><td class="bitnum">25</td><td class="bitnum">24</td><td class="bitnum">23</td><td class="bitnum">22</td><td class="bitnum">21</td><td class="bitnum">20</td><td class="bitnum">19</td><td class="bitnum">18</td><td class="bitnum">17</td><td class="bitnum">16</td></tr><tr><td class="unused" colspan=16>&nbsp;</td>
+</tr>
+<tr><td class="bitnum">15</td><td class="bitnum">14</td><td class="bitnum">13</td><td class="bitnum">12</td><td class="bitnum">11</td><td class="bitnum">10</td><td class="bitnum">9</td><td class="bitnum">8</td><td class="bitnum">7</td><td class="bitnum">6</td><td class="bitnum">5</td><td class="bitnum">4</td><td class="bitnum">3</td><td class="bitnum">2</td><td class="bitnum">1</td><td class="bitnum">0</td></tr><tr><td class="unused" colspan=8>&nbsp;</td>
+<td class="fname" colspan=8>DATA</td>
+</tr></table></td></tr>
+<tr><th width=5%>Bits</th><th width=5%>Type</th><th width=5%>Reset</th><th>Name</th><th>Description</th></tr><tr><td class="regbits">7:0</td><td class="regperm">ro</td><td class="regrv">0x0</td><td class="regfn">DATA</td><td class="regde"><p><p>Read pops byte from RX FIFO</p></p></td></table>
+<br>
+<table class="regdef" id="fifo_ctrl">
+ <tr>
+  <th class="regdef" colspan=5 >
+   <div>spi_slave.<a href="#fifo_ctrl">FIFO_CTRL</a> @ 0x10</div>
+   <div><p>FIFO control</p></div>
+   <div>Reset default = 0x0, mask 0x3</div>
+  </th>
+ </tr>
+<tr><td colspan=5><table class="regpic"><tr><td class="bitnum">31</td><td class="bitnum">30</td><td class="bitnum">29</td><td class="bitnum">28</td><td class="bitnum">27</td><td class="bitnum">26</td><td class="bitnum">25</td><td class="bitnum">24</td><td class="bitnum">23</td><td class="bitnum">22</td><td class="bitnum">21</td><td class="bitnum">20</td><td class="bitnum">19</td><td class="bitnum">18</td><td class="bitnum">17</td><td class="bitnum">16</td></tr><tr><td class="unused" colspan=16>&nbsp;</td>
+</tr>
+<tr><td class="bitnum">15</td><td class="bitnum">14</td><td class="bitnum">13</td><td class="bitnum">12</td><td class="bitnum">11</td><td class="bitnum">10</td><td class="bitnum">9</td><td class="bitnum">8</td><td class="bitnum">7</td><td class="bitnum">6</td><td class="bitnum">5</td><td class="bitnum">4</td><td class="bitnum">3</td><td class="bitnum">2</td><td class="bitnum">1</td><td class="bitnum">0</td></tr><tr><td class="unused" colspan=14>&nbsp;</td>
+<td class="fname" colspan=1 style="font-size:37.5%">RX_CLEAR</td>
+<td class="fname" colspan=1 style="font-size:37.5%">TX_CLEAR</td>
+</tr></table></td></tr>
+<tr><th width=5%>Bits</th><th width=5%>Type</th><th width=5%>Reset</th><th>Name</th><th>Description</th></tr><tr><td class="regbits">0</td><td class="regperm">wo</td><td class="regrv">0x0</td><td class="regfn">TX_CLEAR</td><td class="regde"><p><p>Clear TX FIFO</p></p></td><tr><td class="regbits">1</td><td class="regperm">wo</td><td class="regrv">0x0</td><td class="regfn">RX_CLEAR</td><td class="regde"><p><p>Clear RX FIFO</p></p></td></table>
+<br>
+<table class="regdef" id="intr_state">
+ <tr>
+  <th class="regdef" colspan=5 >
+   <div>spi_slave.<a href="#intr_state">INTR_STATE</a> @ 0x14</div>
+   <div><p>Interrupt state</p></div>
+   <div>Reset default = 0x0, mask 0x1f</div>
+  </th>
+ </tr>
+<tr><td colspan=5><table class="regpic"><tr><td class="bitnum">31</td><td class="bitnum">30</td><td class="bitnum">29</td><td class="bitnum">28</td><td class="bitnum">27</td><td class="bitnum">26</td><td class="bitnum">25</td><td class="bitnum">24</td><td class="bitnum">23</td><td class="bitnum">22</td><td class="bitnum">21</td><td class="bitnum">20</td><td class="bitnum">19</td><td class="bitnum">18</td><td class="bitnum">17</td><td class="bitnum">16</td></tr><tr><td class="unused" colspan=16>&nbsp;</td>
+</tr>
+<tr><td class="bitnum">15</td><td class="bitnum">14</td><td class="bitnum">13</td><td class="bitnum">12</td><td class="bitnum">11</td><td class="bitnum">10</td><td class="bitnum">9</td><td class="bitnum">8</td><td class="bitnum">7</td><td class="bitnum">6</td><td class="bitnum">5</td><td class="bitnum">4</td><td class="bitnum">3</td><td class="bitnum">2</td><td class="bitnum">1</td><td class="bitnum">0</td></tr><tr><td class="unused" colspan=11>&nbsp;</td>
+<td class="fname" colspan=1 style="font-size:33.333333333333336%">HEADER_RX</td>
+<td class="fname" colspan=1 style="font-size:42.857142857142854%">CS_RISE</td>
+<td class="fname" colspan=1 style="font-size:27.272727272727273%">RX_OVERFLOW</td>
+<td class="fname" colspan=1 style="font-size:25.0%">RX_NOT_EMPTY</td>
+<td class="fname" colspan=1 style="font-size:37.5%">TX_EMPTY</td>
+</tr></table></td></tr>
+<tr><th width=5%>Bits</th><th width=5%>Type</th><th width=5%>Reset</th><th>Name</th><th>Description</th></tr><tr><td class="regbits">0</td><td class="regperm">rw1c</td><td class="regrv">0x0</td><td class="regfn">TX_EMPTY</td><td class="regde"><p><p>TX empty interrupt</p></p></td><tr><td class="regbits">1</td><td class="regperm">rw1c</td><td class="regrv">0x0</td><td class="regfn">RX_NOT_EMPTY</td><td class="regde"><p><p>RX not empty interrupt</p></p></td><tr><td class="regbits">2</td><td class="regperm">rw1c</td><td class="regrv">0x0</td><td class="regfn">RX_OVERFLOW</td><td class="regde"><p><p>RX overflow interrupt</p></p></td><tr><td class="regbits">3</td><td class="regperm">rw1c</td><td class="regrv">0x0</td><td class="regfn">CS_RISE</td><td class="regde"><p><p>Chip select rising edge</p></p></td><tr><td class="regbits">4</td><td class="regperm">rw1c</td><td class="regrv">0x0</td><td class="regfn">HEADER_RX</td><td class="regde"><p><p>Header received interrupt</p></p></td></table>
+<br>
+<table class="regdef" id="intr_enable">
+ <tr>
+  <th class="regdef" colspan=5 >
+   <div>spi_slave.<a href="#intr_enable">INTR_ENABLE</a> @ 0x18</div>
+   <div><p>Interrupt enable</p></div>
+   <div>Reset default = 0x0, mask 0x1f</div>
+  </th>
+ </tr>
+<tr><td colspan=5><table class="regpic"><tr><td class="bitnum">31</td><td class="bitnum">30</td><td class="bitnum">29</td><td class="bitnum">28</td><td class="bitnum">27</td><td class="bitnum">26</td><td class="bitnum">25</td><td class="bitnum">24</td><td class="bitnum">23</td><td class="bitnum">22</td><td class="bitnum">21</td><td class="bitnum">20</td><td class="bitnum">19</td><td class="bitnum">18</td><td class="bitnum">17</td><td class="bitnum">16</td></tr><tr><td class="unused" colspan=16>&nbsp;</td>
+</tr>
+<tr><td class="bitnum">15</td><td class="bitnum">14</td><td class="bitnum">13</td><td class="bitnum">12</td><td class="bitnum">11</td><td class="bitnum">10</td><td class="bitnum">9</td><td class="bitnum">8</td><td class="bitnum">7</td><td class="bitnum">6</td><td class="bitnum">5</td><td class="bitnum">4</td><td class="bitnum">3</td><td class="bitnum">2</td><td class="bitnum">1</td><td class="bitnum">0</td></tr><tr><td class="unused" colspan=11>&nbsp;</td>
+<td class="fname" colspan=1 style="font-size:33.333333333333336%">HEADER_RX</td>
+<td class="fname" colspan=1 style="font-size:42.857142857142854%">CS_RISE</td>
+<td class="fname" colspan=1 style="font-size:27.272727272727273%">RX_OVERFLOW</td>
+<td class="fname" colspan=1 style="font-size:25.0%">RX_NOT_EMPTY</td>
+<td class="fname" colspan=1 style="font-size:37.5%">TX_EMPTY</td>
+</tr></table></td></tr>
+<tr><th width=5%>Bits</th><th width=5%>Type</th><th width=5%>Reset</th><th>Name</th><th>Description</th></tr><tr><td class="regbits">0</td><td class="regperm">rw</td><td class="regrv">0x0</td><td class="regfn">TX_EMPTY</td><td class="regde"><p><p>Enable TX empty interrupt</p></p></td><tr><td class="regbits">1</td><td class="regperm">rw</td><td class="regrv">0x0</td><td class="regfn">RX_NOT_EMPTY</td><td class="regde"><p><p>Enable RX not empty interrupt</p></p></td><tr><td class="regbits">2</td><td class="regperm">rw</td><td class="regrv">0x0</td><td class="regfn">RX_OVERFLOW</td><td class="regde"><p><p>Enable RX overflow interrupt</p></p></td><tr><td class="regbits">3</td><td class="regperm">rw</td><td class="regrv">0x0</td><td class="regfn">CS_RISE</td><td class="regde"><p><p>Enable chip select rising edge interrupt</p></p></td><tr><td class="regbits">4</td><td class="regperm">rw</td><td class="regrv">0x0</td><td class="regfn">HEADER_RX</td><td class="regde"><p><p>Enable header received interrupt</p></p></td></table>
+<br>
+<table class="regdef" id="intr_test">
+ <tr>
+  <th class="regdef" colspan=5 >
+   <div>spi_slave.<a href="#intr_test">INTR_TEST</a> @ 0x1c</div>
+   <div><p>Interrupt test</p></div>
+   <div>Reset default = 0x0, mask 0x1f</div>
+  </th>
+ </tr>
+<tr><td colspan=5><table class="regpic"><tr><td class="bitnum">31</td><td class="bitnum">30</td><td class="bitnum">29</td><td class="bitnum">28</td><td class="bitnum">27</td><td class="bitnum">26</td><td class="bitnum">25</td><td class="bitnum">24</td><td class="bitnum">23</td><td class="bitnum">22</td><td class="bitnum">21</td><td class="bitnum">20</td><td class="bitnum">19</td><td class="bitnum">18</td><td class="bitnum">17</td><td class="bitnum">16</td></tr><tr><td class="unused" colspan=16>&nbsp;</td>
+</tr>
+<tr><td class="bitnum">15</td><td class="bitnum">14</td><td class="bitnum">13</td><td class="bitnum">12</td><td class="bitnum">11</td><td class="bitnum">10</td><td class="bitnum">9</td><td class="bitnum">8</td><td class="bitnum">7</td><td class="bitnum">6</td><td class="bitnum">5</td><td class="bitnum">4</td><td class="bitnum">3</td><td class="bitnum">2</td><td class="bitnum">1</td><td class="bitnum">0</td></tr><tr><td class="unused" colspan=11>&nbsp;</td>
+<td class="fname" colspan=1 style="font-size:33.333333333333336%">HEADER_RX</td>
+<td class="fname" colspan=1 style="font-size:42.857142857142854%">CS_RISE</td>
+<td class="fname" colspan=1 style="font-size:27.272727272727273%">RX_OVERFLOW</td>
+<td class="fname" colspan=1 style="font-size:25.0%">RX_NOT_EMPTY</td>
+<td class="fname" colspan=1 style="font-size:37.5%">TX_EMPTY</td>
+</tr></table></td></tr>
+<tr><th width=5%>Bits</th><th width=5%>Type</th><th width=5%>Reset</th><th>Name</th><th>Description</th></tr><tr><td class="regbits">0</td><td class="regperm">wo</td><td class="regrv">x</td><td class="regfn">TX_EMPTY</td><td class="regde"><p><p>Force TX empty interrupt</p></p></td><tr><td class="regbits">1</td><td class="regperm">wo</td><td class="regrv">x</td><td class="regfn">RX_NOT_EMPTY</td><td class="regde"><p><p>Force RX not empty interrupt</p></p></td><tr><td class="regbits">2</td><td class="regperm">wo</td><td class="regrv">x</td><td class="regfn">RX_OVERFLOW</td><td class="regde"><p><p>Force RX overflow interrupt</p></p></td><tr><td class="regbits">3</td><td class="regperm">wo</td><td class="regrv">x</td><td class="regfn">CS_RISE</td><td class="regde"><p><p>Force chip select rising edge interrupt</p></p></td><tr><td class="regbits">4</td><td class="regperm">wo</td><td class="regrv">x</td><td class="regfn">HEADER_RX</td><td class="regde"><p><p>Force header received interrupt</p></p></td></table>
+<br>
