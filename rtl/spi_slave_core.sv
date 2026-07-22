@@ -1,102 +1,157 @@
+`timescale 1ns / 1ps
+
 module spi_slave_core (
-    input  logic clk_i,
-    input  logic rst_ni,
+    // --------------------------------------------------------
+    // Cổng Giao tiếp Xung nhịp & Reset
+    // --------------------------------------------------------
+    input  logic       sys_clk,
+    input  logic       sys_rst_n,
 
-    // Giao tiếp SPI vật lý
-    input  logic sclk_i,
-    input  logic cs_ni,
-    input  logic mosi_i,
-    output logic miso_o,
+    // --------------------------------------------------------
+    // Cổng Giao tiếp SPI Ngoại vi (Giao tiếp vật lý)
+    // --------------------------------------------------------
+    input  logic       sclk_i,
+    input  logic       cs_n_i,
+    input  logic       mosi_i,
+    output logic       miso_o,
 
-    // Các chân cấu hình (tạm để trống cho Mode 0)
-    input  logic cpol_i,
-    input  logic cpha_i,
+    // --------------------------------------------------------
+    // Cổng Giao tiếp Thanh ghi (CSR Interface - kết nối lên SoC)
+    // --------------------------------------------------------
+    input  logic       csr_fifo_mode,
+    
+    // Giao diện TX FIFO (CPU ghi xuống)
+    input  logic       csr_tx_we,
+    input  logic [7:0] csr_tx_wdata,
+    
+    // Giao diện RX FIFO (CPU đọc lên)
+    input  logic       csr_rx_re,
+    output logic [7:0] csr_rx_rdata,
+    
+    // Giao diện Payload Buffer 64B (CPU đọc ngẫu nhiên)
+    input  logic [5:0] csr_buf_rd_idx,
+    output logic [7:0] csr_buf_rdata,
 
-    // Giao tiếp với FIFO và Top module
-    input  logic [7:0] tx_data_i,
-    output logic       tx_ready_o,
-    output logic [7:0] rx_data_o,
-    output logic       rx_valid_o
+    // Các cờ trạng thái và Ngắt (Status & Interrupts)
+    output logic       status_tx_empty,
+    output logic       status_tx_full,
+    output logic       status_rx_empty,
+    output logic       status_rx_full,
+    output logic       intr_rx_overflow,
+    output logic       intr_cs_rise
 );
 
-    // =======================================================
-    // 1. Mạch Đồng bộ hóa (2-FF Synchronizer)
-    // =======================================================
-    logic sclk_q1, sclk_q2;
-    logic cs_q1, cs_q2;
-    logic mosi_q1, mosi_q2;
+    // =========================================================================
+    // KHAI BÁO DÂY DẪN NỘI BỘ (INTERNAL WIRES)
+    // =========================================================================
+    // Từ CDC
+    logic       sclk_sync, cs_sync, mosi_sync;
+    // Từ Edge Detect
+    logic       sclk_rise, sclk_fall;
+    // Từ Shift Register
+    logic [7:0] mosi_shift_reg;
+    logic       byte_done;
+    // Từ FSM
+    logic       is_write_cmd;
+    // Từ Backend
+    logic [7:0] fsm_miso_data;
 
-    always_ff @(posedge clk_i or negedge rst_ni) begin
-        if (!rst_ni) begin
-            sclk_q1 <= 0; sclk_q2 <= 0;
-            cs_q1   <= 1; cs_q2   <= 1;
-            mosi_q1 <= 0; mosi_q2 <= 0;
-        end else begin
-            sclk_q1 <= sclk_i; sclk_q2 <= sclk_q1;
-            cs_q1   <= cs_ni;  cs_q2   <= cs_q1;
-            mosi_q1 <= mosi_i; mosi_q2 <= mosi_q1;
-        end
-    end
+    // Logic điều khiển nạp dữ liệu cho Shift Register và rút dữ liệu từ TX FIFO
+    logic       load_miso;
+    logic       fsm_tx_rd_en;
 
-    // =======================================================
-    // 2. Mạch dò cạnh xung (Edge Detector)
-    // =======================================================
-    logic sclk_q3;
-    logic cs_q3;
-    always_ff @(posedge clk_i or negedge rst_ni) begin
-	    if (!rst_ni)begin
-	       	sclk_q3 <= 0;
-		cs_q3 <= 1;
-	end
-	else begin        
-	       	sclk_q3 <= sclk_q2;
-		cs_q3 <= cs_q2;
-	end
-    end
+    // Tự động nạp byte mới vào MISO và rút từ TX FIFO ngay khi nhận xong 1 byte lệnh Đọc
+    assign load_miso    = byte_done & ~is_write_cmd;
+    assign fsm_tx_rd_en = load_miso;
 
-logic sclk_rise;
-logic sclk_fall;
+    // =========================================================================
+    // INSTANTIATION: CÁC MODULE FRONT-END
+    // =========================================================================
+    
+    // 1. Đồng bộ hóa 2-FF (CDC)
+    spi_sync_2ff u_sync (
+        .sys_clk   (sys_clk),
+        .sys_rst_n (sys_rst_n),
+        .sclk_i    (sclk_i),
+        .cs_n_i    (cs_n_i),
+        .mosi_i    (mosi_i),
+        .sclk_sync (sclk_sync),
+        .cs_sync   (cs_sync),   // Đã tự động đảo chiều (Active-high)
+        .mosi_sync (mosi_sync)
+    );
 
-logic cs_rise;
-logic cs_fall;
-assign sclk_rise =  sclk_q2 & ~sclk_q3;
-assign sclk_fall = ~sclk_q2 &  sclk_q3;
-assign cs_fall = ~cs_q2 & cs_q3;
-assign cs_rise =  cs_q2 & ~cs_q3;
-// =======================================================
-    // 3. Thanh ghi dịch (Shift Register)
-    // =======================================================
-    logic [2:0] bit_cnt;
-    logic [7:0] shift_reg;
+    // 2. Mạch dò sườn xung nhịp
+    spi_edge_detect u_edge (
+        .sys_clk   (sys_clk),
+        .sys_rst_n (sys_rst_n),
+        .sclk_sync (sclk_sync),
+        .sclk_rise (sclk_rise),
+        .sclk_fall (sclk_fall)
+    );
 
-    always_ff @(posedge clk_i or negedge rst_ni) begin
-        if (!rst_ni) begin
-            bit_cnt    <= 3'd0;
-            shift_reg  <= 8'd0;
-            rx_valid_o <= 1'b0;
-            rx_data_o  <= 8'd0;
-        end else begin
-            rx_valid_o <= 1'b0; // Tự động hạ xuống 0 ở nhịp tiếp theo
-            
-            if (!cs_q2) begin // Nếu Master đang gọi (CS = 0)
-                if (sclk_rise) begin // Ngay lúc SCLK nảy lên
-                    shift_reg <= {shift_reg[6:0], mosi_q2}; // Dịch trái
-                    bit_cnt   <= bit_cnt + 3'd1;
-                    
-                    // Nếu đã nhận đủ 8 bit
-                    if (bit_cnt == 3'd7) begin
-                        rx_valid_o <= 1'b1;
-                        rx_data_o  <= {shift_reg[6:0], mosi_q2};
-                    end
-                end
-            end else begin
-                bit_cnt <= 3'd0; // Reset bộ đếm khi kết thúc giao dịch
-            end
-        end
-    end
+    // 3. Thanh ghi dịch (Đọc sườn lên, Xuất sườn xuống)
+    spi_shift_reg #(
+        .WIDTH(8)
+    ) u_shift_reg (
+        .sys_clk        (sys_clk),
+        .sys_rst_n      (sys_rst_n),
+        .cs_sync        (cs_sync),
+        .sclk_rise      (sclk_rise),
+        .sclk_fall      (sclk_fall),
+        .mosi_sync      (mosi_sync),
+        .load           (load_miso),
+        .miso_load_data (fsm_miso_data),
+        .miso_o         (miso_o),
+        .mosi_shift_reg (mosi_shift_reg),
+        .byte_done      (byte_done)
+    );
 
-    // Tín hiệu đầu ra
-    assign miso_o     = shift_reg[7];
-    assign tx_ready_o = 1'b0; 
+    // =========================================================================
+    // INSTANTIATION: MÁY TRẠNG THÁI (FSM)
+    // =========================================================================
+    spi_transfer_fsm u_fsm (
+        .sys_clk        (sys_clk),
+        .sys_rst_n      (sys_rst_n),
+        .cs_sync        (cs_sync),
+        .byte_done      (byte_done),
+        .mosi_shift_reg (mosi_shift_reg),
+        .is_write_cmd   (is_write_cmd),
+        .cs_rise_intr   (intr_cs_rise),
+        .current_state  () // Không kết nối chân debug để tránh Verilator cảnh báo
+    );
+
+    // =========================================================================
+    // INSTANTIATION: HỆ THỐNG BACKEND ROUTER & MEMORY
+    // =========================================================================
+    spi_backend_top u_backend (
+        .sys_clk          (sys_clk),
+        .sys_rst_n        (sys_rst_n),
+        
+        // Giao tiếp với FSM (Ngoại vi)
+        .fsm_cs_sync      (cs_sync),
+        .fsm_is_write_cmd (is_write_cmd),
+        .fsm_byte_done    (byte_done),
+        .fsm_mosi_data    (mosi_shift_reg),
+        .fsm_tx_rd_en     (fsm_tx_rd_en),
+        .fsm_miso_data    (fsm_miso_data),
+        
+        // Giao tiếp với Register File (Phần mềm)
+        .csr_fifo_mode    (csr_fifo_mode),
+        .csr_fifo_clr     (1'b0), // Tạm thời nối cứng, có thể nối vào thanh ghi CTRL sau
+        
+        .csr_tx_we        (csr_tx_we),
+        .csr_tx_wdata     (csr_tx_wdata),
+        .status_tx_empty  (status_tx_empty),
+        .status_tx_full   (status_tx_full),
+        
+        .csr_rx_re        (csr_rx_re),
+        .csr_rx_rdata     (csr_rx_rdata),
+        .status_rx_empty  (status_rx_empty),
+        .status_rx_full   (status_rx_full),
+        
+        .csr_buf_rd_idx   (csr_buf_rd_idx),
+        .csr_buf_rdata    (csr_buf_rdata),
+        .intr_rx_overflow (intr_rx_overflow)
+    );
 
 endmodule

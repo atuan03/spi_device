@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 module spi_byte_fifo #(
     parameter int DEPTH = 8,
     parameter int AW    = 3  // log2(DEPTH)
@@ -53,7 +54,7 @@ module spi_byte_fifo #(
 
     // FWFT: Dữ liệu luôn xuất hiện ở cửa ra theo con trỏ đọc
     assign dout  = mem[rptr]; 
-    assign full  = (cnt == DEPTH);
+    assign full  = (cnt == 4'(DEPTH));
     assign empty = (cnt == 0);
     assign level = cnt;
 

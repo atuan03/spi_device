@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 module spi_edge_detect (
 	input logic sys_clk,
 	input logic sys_rst_n,

@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 module spi_shift_reg #(
 parameter WIDTH = 8
 ) (

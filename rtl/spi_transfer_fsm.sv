@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 module spi_transfer_fsm (
     input  logic       sys_clk,
     input  logic       sys_rst_n,

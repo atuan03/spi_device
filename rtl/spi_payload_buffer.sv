@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 module spi_payload_buffer (
     input  logic       sys_clk,
     input  logic       sys_rst_n,
